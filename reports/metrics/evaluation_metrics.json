@@ -1,0 +1,238 @@
+{
+  "selected_model": "Logistic Regression",
+  "supports_probabilities": true,
+  "test_samples": 12284,
+  "metrics": {
+    "accuracy": 0.5903,
+    "macro_precision": 0.588,
+    "macro_recall": 0.6015,
+    "macro_f1": 0.5869,
+    "weighted_f1": 0.5876
+  },
+  "classification_report": {
+    "negative": {
+      "precision": 0.5437770664658257,
+      "recall": 0.7270896273917422,
+      "f1-score": 0.6222126467736723,
+      "support": 3972.0
+    },
+    "neutral": {
+      "precision": 0.661169744942832,
+      "recall": 0.506484756611083,
+      "f1-score": 0.5735813066285169,
+      "support": 5937.0
+    },
+    "positive": {
+      "precision": 0.5591752577319588,
+      "recall": 0.5709473684210526,
+      "f1-score": 0.565,
+      "support": 2375.0
+    },
+    "accuracy": 0.5902800390752198,
+    "macro avg": {
+      "precision": 0.5880406897135387,
+      "recall": 0.6015072508079593,
+      "f1-score": 0.5869313178007297,
+      "support": 12284.0
+    },
+    "weighted avg": {
+      "precision": 0.6034914132889332,
+      "recall": 0.5902800390752198,
+      "f1-score": 0.5876470083391836,
+      "support": 12284.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "matrix": [
+      [
+        2888,
+        869,
+        215
+      ],
+      [
+        2076,
+        3007,
+        854
+      ],
+      [
+        347,
+        672,
+        1356
+      ]
+    ]
+  },
+  "model_comparison": [
+    {
+      "model": "Multinomial Naive Bayes",
+      "cv_macro_f1": 0.5631,
+      "cv_accuracy": 0.618,
+      "test_accuracy": 0.5801,
+      "test_macro_precision": 0.5826,
+      "test_macro_recall": 0.5528,
+      "test_macro_f1": 0.5536,
+      "test_weighted_f1": 0.5712
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_macro_f1": 0.6316,
+      "cv_accuracy": 0.6491,
+      "test_accuracy": 0.5903,
+      "test_macro_precision": 0.588,
+      "test_macro_recall": 0.6015,
+      "test_macro_f1": 0.5869,
+      "test_weighted_f1": 0.5876
+    },
+    {
+      "model": "Linear SVM",
+      "cv_macro_f1": 0.6203,
+      "cv_accuracy": 0.6627,
+      "test_accuracy": 0.6036,
+      "test_macro_precision": 0.6005,
+      "test_macro_recall": 0.5845,
+      "test_macro_f1": 0.5843,
+      "test_weighted_f1": 0.5992
+    }
+  ],
+  "dataset_summary": {
+    "dataset_name": "TweetEval \u2014 Sentiment (SemEval-2017 Task 4)",
+    "source_url": "https://github.com/cardiffnlp/tweeteval",
+    "license": "Creative Commons Attribution 3.0 Unported (CC BY 3.0)",
+    "domain": "English social media posts (Twitter)",
+    "raw_records": {
+      "train": 45615,
+      "val": 2000,
+      "test": 12284,
+      "total": 59899
+    },
+    "raw_missing_or_empty": 0,
+    "raw_duplicate_texts": 29,
+    "cross_split_leakage_removed": 0,
+    "processed_records": {
+      "train": 47586,
+      "test": 12284,
+      "total": 59870
+    },
+    "class_distribution": {
+      "train": {
+        "neutral": 21524,
+        "positive": 18659,
+        "negative": 7403
+      },
+      "test": {
+        "neutral": 5937,
+        "negative": 3972,
+        "positive": 2375
+      }
+    }
+  },
+  "training_summary": {
+    "random_state": 42,
+    "cv_folds": 5,
+    "selection_metric": "cv_macro_f1",
+    "selected_model": "Logistic Regression",
+    "selected_cv_macro_f1": 0.6316,
+    "candidates": {
+      "Multinomial Naive Bayes": {
+        "cv_macro_f1": 0.5631,
+        "cv_macro_f1_std": 0.0026,
+        "cv_accuracy": 0.618,
+        "best_params": {
+          "clf__alpha": "0.2",
+          "tfidf__ngram_range": "(1, 2)"
+        }
+      },
+      "Logistic Regression": {
+        "cv_macro_f1": 0.6316,
+        "cv_macro_f1_std": 0.007,
+        "cv_accuracy": 0.6491,
+        "best_params": {
+          "clf__C": "1.0",
+          "clf__class_weight": "balanced",
+          "tfidf__ngram_range": "(1, 2)"
+        }
+      },
+      "Linear SVM": {
+        "cv_macro_f1": 0.6203,
+        "cv_macro_f1_std": 0.0044,
+        "cv_accuracy": 0.6627,
+        "best_params": {
+          "clf__estimator__C": "0.3",
+          "clf__estimator__class_weight": "None",
+          "tfidf__ngram_range": "(1, 2)"
+        }
+      }
+    },
+    "classes": [
+      "negative",
+      "neutral",
+      "positive"
+    ]
+  },
+  "misclassifications": [
+    {
+      "text": "@user Not at all... \ud83d\udd2a #ScreamQueens",
+      "actual": "neutral",
+      "predicted": "negative",
+      "confidence": 0.9981
+    },
+    {
+      "text": "Not for the #TrumpTransitionTeam it's a prerequisite.",
+      "actual": "neutral",
+      "predicted": "negative",
+      "confidence": 0.9981
+    },
+    {
+      "text": "Is this the best George soros could come up lots of love",
+      "actual": "negative",
+      "predicted": "positive",
+      "confidence": 0.9961
+    },
+    {
+      "text": "#Deplorables = ;-) #RockNRoll !#JoanJett & the #Blackhearts -I #Love #RockNRoll via @user",
+      "actual": "neutral",
+      "predicted": "positive",
+      "confidence": 0.9916
+    },
+    {
+      "text": "I really can fucking not with ep. 4 #ScreamQueens \ud83d\ude02\ud83d\ude02\ud83d\ude02\ud83d\ude25 this is nuts!!",
+      "actual": "neutral",
+      "predicted": "negative",
+      "confidence": 0.9914
+    },
+    {
+      "text": "Absolutely!@ABCNetwork @user @user NOT watching @user #OUAT ruin #BeautyAndTheBeast #RumBelle\u2026",
+      "actual": "neutral",
+      "predicted": "negative",
+      "confidence": 0.9912
+    },
+    {
+      "text": "@user @user @user @user @user @user @user I thot \"bad hombres\" was racist now.",
+      "actual": "neutral",
+      "predicted": "negative",
+      "confidence": 0.9912
+    },
+    {
+      "text": "I mean. He won't try to kill her and that's probably the worse thing for him. #Westworld",
+      "actual": "neutral",
+      "predicted": "negative",
+      "confidence": 0.991
+    },
+    {
+      "text": "Don't mess with the D!https://t.co/f908BcY0XL #Bridgegate #PresidentTrump #MAGA #TrumpTransitionTeam #TrumpsArmy",
+      "actual": "neutral",
+      "predicted": "negative",
+      "confidence": 0.991
+    },
+    {
+      "text": "Bannon(https://t.co/yEnY1JX0BI): \"It's the greatest opportunity to rebuild everything..as exciting as the 1930s.\" O\u2026",
+      "actual": "neutral",
+      "predicted": "positive",
+      "confidence": 0.9906
+    }
+  ]
+}

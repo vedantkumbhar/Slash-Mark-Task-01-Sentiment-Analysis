@@ -1,0 +1,43 @@
+{
+  "random_state": 42,
+  "cv_folds": 5,
+  "selection_metric": "cv_macro_f1",
+  "selected_model": "Logistic Regression",
+  "selected_cv_macro_f1": 0.6316,
+  "candidates": {
+    "Multinomial Naive Bayes": {
+      "cv_macro_f1": 0.5631,
+      "cv_macro_f1_std": 0.0026,
+      "cv_accuracy": 0.618,
+      "best_params": {
+        "clf__alpha": "0.2",
+        "tfidf__ngram_range": "(1, 2)"
+      }
+    },
+    "Logistic Regression": {
+      "cv_macro_f1": 0.6316,
+      "cv_macro_f1_std": 0.007,
+      "cv_accuracy": 0.6491,
+      "best_params": {
+        "clf__C": "1.0",
+        "clf__class_weight": "balanced",
+        "tfidf__ngram_range": "(1, 2)"
+      }
+    },
+    "Linear SVM": {
+      "cv_macro_f1": 0.6203,
+      "cv_macro_f1_std": 0.0044,
+      "cv_accuracy": 0.6627,
+      "best_params": {
+        "clf__estimator__C": "0.3",
+        "clf__estimator__class_weight": "None",
+        "tfidf__ngram_range": "(1, 2)"
+      }
+    }
+  },
+  "classes": [
+    "negative",
+    "neutral",
+    "positive"
+  ]
+}
