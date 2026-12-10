@@ -43,7 +43,7 @@ Predicted Sentiment (Positive / Negative / Neutral) + Class Probabilities
 ## Dataset Source & Licensing
 
 - **Dataset**: [CardiffNLP TweetEval — Sentiment](https://github.com/cardiffnlp/tweeteval) (derived from SemEval-2017 Task 4)
-- **License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+- **License & Redistribution**: Creative Commons Attribution 3.0 Unported (CC BY 3.0), subject to Twitter/X Terms of Service for tweet text redistribution. To respect redistribution terms and keep the repository lean, raw/processed tweet files (`data/raw/`, `data/processed/`) are excluded via `.gitignore` and fetched reproducibly from the official source using `python -m src.data_loader`; only the trained model weights (`models/sentiment_pipeline.joblib`, ~856 KB) and evaluation summaries are committed.
 - **Preparation (`src/data_loader.py`)**:
   - Raw records: **59,899** (`45,615` train + `2,000` val + `12,284` test), `0` missing texts, `29` duplicate texts removed.
   - Processed splits: **47,586** train records (official train + val combined after deduplication for 5-fold Stratified CV) and **12,284** strictly held-out test records (`0` cross-split duplicates).
@@ -83,6 +83,7 @@ Task-01-Sentiment-Analysis/
 │   ├── test_preprocessing.py
 │   └── test_predict.py
 ├── app.py
+├── sample_reviews.csv
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -158,12 +159,20 @@ streamlit run app.py
 
 ## Application Screenshots
 
-Capture genuine screenshots after running `streamlit run app.py` and save them in `screenshots/` (see [`screenshots/README.md`](screenshots/README.md)):
+### 1. Overview Dashboard
+![Overview Dashboard](screenshots/01_overview.png.png)
 
-- `screenshots/01_overview.png` — Overview & summary metrics
-- `screenshots/02_single_text_analysis.png` — Single text prediction with class probabilities
-- `screenshots/03_batch_analysis.png` — Batch CSV upload & downloadable results
-- `screenshots/04_model_performance.png` — Model comparison, confusion matrix & error analysis
+### 2. Single Text Analysis (Positive, Negative & Neutral)
+![Single Text Positive](screenshots/Screenshot%2002_positive.png.png)
+![Single Text Negative](screenshots/Screenshot%2003_negative.png.png)
+![Single Text Neutral](screenshots/Screenshot%2004_neutral.png.png)
+
+### 3. Batch CSV Analysis
+![Batch CSV Analysis](screenshots/05_batch_analysis.png.png)
+
+### 4. Model Performance & Error Analysis
+![Model Performance Metrics](screenshots/06_model_performance1%20(1).png)
+![Model Performance Charts and Misclassifications](screenshots/06_model_performance1%20(2).png)
 
 ---
 
